@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curriculum Vitae di Tommaso Moccia - Tecnico Informatico e Supporto IT">
+    <meta name="author" content="Tommaso Moccia">
+    <title>CV Tommaso Moccia</title>
+    
+    <!-- Icona Tab Browser -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" type="image/png">
+    
+    <!-- Librerie CSS (Tailwind + FontAwesome) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    /* =========================================
+       STILI GENERALI E INTERATTIVITÀ
+       ========================================= */
+    
+    /* Stili per i link */
+    a {
+        color: #2563eb;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+
+    /* Bottoni con animazione */
+    .btn-animate {
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        transform: translateY(0);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .btn-animate:hover {
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+    }
+    .btn-animate:active {
+        transform: translateY(1px);
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Modalità Scura (Dark Mode) */
+    body.dark {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+    body.dark .container {
+        background-color: #1e1e1e;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
+    }
+    body.dark .bg-blue-700 { background-color: #0d47a1; }
+    body.dark .text-white { color: #e0e0e0; }
+    body.dark .bg-blue-600 { background-color: #1976d2; }
+    body.dark .hover\:bg-blue-700:hover { background-color: #1565c0; }
+    body.dark .text-blue-600 { color: #64b5f6; }
+    body.dark .text-gray-600 { color: #bdbdbd; }
+    body.dark .text-blue-700 { color: #64b5f6; }
+    body.dark .border-blue-700 { border-color: #64b5f6; }
+    body.dark .bg-blue-50 { background-color: #263238; color: #e0e0e0; }
+    body.dark .text-blue-500 { color: #64b5f6; }
+    body.dark .text-gray-800 { color: #e0e0e0; }
+
+    /* =========================================
+       STILI OTTIMIZZATI PER LA STAMPA (A4)
+       ========================================= */
+    @media print {
+        /* Reset totale per la stampa */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none !important; /* Rimuove sottolineature globalmente */
+        }
+        
+        /* Configurazione pagina A4 millimetrica */
+        @page {
+            size: A4;
+            /* Margini: Top Right Bottom Left */
+            margin: 15mm 12mm 15mm 12mm; 
+        }
+        
+        /* Body e HTML in stampa */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden !important; 
+            font-size: 11.5pt; 
+            line-height: 1.3; 
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            background: white !important;
+        }
+
+        /* Forzatura Bianco e Nero per il testo */
+        body, h1, h2, h3, h4, h5, h6, p, span, div, li, a {
+            color: #000000 !important;
+        }
+        i, .fas, .fab {
+            color: #000000 !important;
+        }
+        .border-blue-700, .border-gray-300 {
+            border-color: #000000 !important;
+        }
+
+        /* Rimuovi sfondi colorati */
+        .bg-blue-50, .bg-blue-700, .bg-gray-100, .bg-white {
+            background-color: transparent !important;
+        }
+        
+        /* Reset Container */
+        .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important; 
+            margin: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            display: block !important; 
+        }
+        
+        /* Nascondi elementi interfaccia web */
+        .no-print, 
+        .page-break, 
+        button,
+        .print\:hidden {
+            display: none !important;
+        }
+        
+        /* Header specifico per la stampa */
+        .hidden.print\:block {
+            display: block !important;
+            margin-bottom: 10px !important;
+            border-bottom: 2px solid #000 !important;
+            padding-bottom: 10px !important;
+        }
+
+        /* Layout Grid a due colonne */
+        #cv {
+            display: grid !important;
+            grid-template-columns: 1.9fr 1fr;
+            gap: 20px 30px !important; 
+            padding: 0 !important;
+            align-items: start;
+        }
+
+        /* Posizionamento Sezioni */
+        #section-experience {
+            grid-column: 1;
+            grid-row: 1;
+            margin-bottom: 10px !important;
+        }
+        #section-education {
+            grid-column: 1;
+            grid-row: 2;
+            margin-top: 0px !important; 
+        }
+        #section-skills {
+            grid-column: 2;
+            grid-row: 1 / span 2; 
+            padding: 5px 0 0 20px !important;
+            border-left: 1px solid #000 !important;
+            height: 100%;
+        }
+        
+        /* Tipografia Titoli */
+        h2 {
+            font-size: 16pt !important;
+            margin-top: 10px !important;
+            margin-bottom: 10px !important;
+            border-bottom-width: 1px !important;
+            border-bottom-color: #000 !important;
+            padding-bottom: 2px !important;
+            color: #000 !important;
+            line-height: 1.2;
+        }
+        h3 {
+            font-size: 13pt !important;
+            margin-bottom: 4px !important;
+            font-weight: bold !important;
+            line-height: 1.2;
+        }
+
+        /* Dettagli testo */
+        .text-blue-700.font-medium, .text-gray-600 {
+            color: #000 !important;
+            margin-bottom: 2px !important;
+            font-size: 11pt !important;
+        }
+
+        /* Pulizia Date e Link (No sottolineature) */
+        .date-container, .date-container span, .date-container * {
+            text-decoration: none !important;
+            border: 0 !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-bottom: none !important;
+        }
+        
+        /* Liste */
+        ul {
+            margin-left: 20px !important;
+            margin-bottom: 5px !important;
+            margin-top: 2px !important;
+        }
+        li {
+            margin-bottom: 3px !important;
+        }
+        
+        /* Spaziature generali */
+        .mb-6 { margin-bottom: 15px !important; }
+        .mb-8 { margin-bottom: 20px !important; }
+        .p-4, .p-6 { padding: 0 !important; }
+        .pt-2, .pt-4 { padding-top: 0 !important; }
+
+        /* Footer Stampa */
+        .footer-print-style {
+            position: relative !important; 
+            margin-top: 30px !important;
+            padding: 10px 0px !important; 
+            font-size: 9pt !important;
+            background-color: white !important; 
+            color: #000 !important;
+            border-top: 1px solid #000;
+            width: 100%;
+        }
+        
+        /* Immagine Profilo Stampa */
+        .print-photo-container {
+            width: 160px !important;
+            height: 160px !important;
+            border: 2px solid #000 !important;
+            margin-right: 25px !important;
+            float: left;
+        }
+        
+        .print-header-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .print-header-content h1 {
+            font-size: 32pt !important;
+            margin-bottom: 5px;
+            line-height: 1.1;
+            color: #000 !important;
+        }
+
+        /* Colonna Competenze */
+        #section-skills .grid {
+            display: block !important;
+        }
+        #section-skills .grid > div {
+            width: 100% !important;
+            margin-bottom: 15px !important; 
+        }
+    }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 print:bg-white min-h-screen">
+    <div class="container w-full max-w-screen-xl mx-auto bg-white shadow-lg print:shadow-none print-full-width h-auto mb-8">
+        
+        <!-- Pulsanti Funzionali (Visibili solo a schermo) -->
+        <div class="no-print text-center py-4 space-y-3">
+            <div class="text-sm text-blue-600 mb-2">Ultimo aggiornamento: <span id="current-date"></span></div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center justify-center text-sm md:text-base btn-animate transition-colors duration-300">
+                    <i class="fas fa-print mr-2"></i> Stampa Curriculum Vitae (A4)
+                </button>
+            </div>
+        </div>
+
+        <!-- Header Web (A COLORI - Schermo) -->
+        <div class="print:hidden">
+            <div class="bg-blue-700 text-white p-6">
+                <div class="flex flex-col md:flex-row items-center justify-center">
+                     <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-lg mb-4 md:mb-0 md:mr-8 bg-gray-200">
+                        <!-- Immagine Profilo Web -->
+                        <img src="https://tomc.odoo.com/web/image/427-38a830c2/3.webp" alt="Tommaso Moccia" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h1 class="text-3xl md:text-4xl font-bold">TOMMASO MOCCIA</h1>
+                        <div class="flex flex-wrap justify-center gap-4 text-lg mt-2">
+                            <div class="flex items-center">
+                                <i class="fas fa-birthday-cake mr-2"></i>
+                                <span>03/11/2007</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-user mr-2"></i>
+                                <span>Uomo</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-flag mr-2"></i>
+                                <span>Italiana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="contact-info" class="flex flex-row flex-wrap items-center justify-center gap-2 p-2">
+                <a href="https://maps.google.com?q=Via+Palazzin,+7+-+37024+Negrar+di+Valpolicella+(VR)" target="_blank"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base transition-colors duration-300 no-underline btn-animate">
+                    <i class="fas fa-home mr-2"></i> Via Palazzin, 7 - 37024 Negrar di Valpolicella (VR)
+                </a>
+                <a href="tel:+393421706988"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base whitespace-nowrap transition-colors duration-300 no-underline btn-animate">
+                    <i class="fas fa-phone-alt mr-2"></i> +39 3421706988
+                </a>
+                 <a href="https://wa.me/393421706988" target="_blank"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base whitespace-nowrap transition-colors duration-300 no-underline btn-animate no-print">
+                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                </a>
+                <a href="mailto:mocciatommaso03@gmail.com" target="_blank"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md flex items-center text-sm md:text-base whitespace-nowrap transition-colors duration-300 no-underline btn-animate">
+                    <i class="fas fa-envelope mr-2"></i> mocciatommaso03@gmail.com
+                </a>
+            </div>
+        </div>
+
+        <!-- Header Stampa (B/N e Formale) -->
+        <div class="hidden print:block mb-4">
+            <div class="print-header-content">
+                <!-- Foto Grande Stampa -->
+                <div class="print-photo-container" style="position: relative; overflow: hidden;">
+                        <img src="https://tomc.odoo.com/web/image/432-dbeb42f6/1.webp"
+                            alt="Tommaso Moccia"
+                            class="print-photo"
+                            style="position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                </div>
+                <!-- Info Stampa -->
+                <div class="flex-grow">
+                    <h1 class="text-3xl font-bold uppercase text-blue-800">Tommaso Moccia</h1>
+                    <div class="text-sm flex gap-4 mt-6 font-semibold text-gray-700 text-base">
+                        <span><i class="fas fa-calendar-alt mr-1"></i> 03/11/2007</span>
+                        <span><i class="fas fa-map-marker-alt mr-1"></i> Negrar di Valpolicella (VR)</span>
+                    </div>
+                    <div class="mt-3 text-sm flex flex-col gap-2 text-base">
+                        <div><i class="fas fa-phone mr-2"></i> +39 3421706988</div>
+                        <div><i class="fas fa-home mr-2"></i> Via Palazzin 7, 37024</div>
+                        <div><i class="fas fa-envelope mr-2"></i> mocciatommaso03@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenuto Principale del CV -->
+        <div id="cv" class="px-4 py-6 md:px-8 lg:px-12 print:p-0">
+            
+            <!-- SEZIONE 1: Esperienza Lavorativa -->
+            <div id="section-experience" class="mb-8 print:mb-4">
+                <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                    <i class="fas fa-briefcase mr-3"></i> Esperienza Lavorativa
+                </h2>
+                
+                <div class="avoid-break">
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row print:flex-row justify-between mb-1 items-baseline">
+                            <h3 class="text-xl font-semibold">Stagista – Riparatore Elettrodomestici e Supporto Tecnico Informatico/Elettrico</h3>
+                            <!-- Data -->
+                            <div class="text-blue-700 font-medium print:whitespace-nowrap print:ml-4 date-container">
+                                <span class="print:hidden">03/04/2022 – 17/06/2025</span>
+                                <span class="hidden print:block">2022 – 2025</span>
+                            </div>
+                        </div>
+                        <div class="text-gray-600 mb-2 font-medium">La Vetta Elettrodomestici – Negrar di Valpolicella (VR)</div>
+                        <div class="text-gray-600 text-sm mt-1 mb-1"><strong>Competenze acquisite:</strong></div>
+                        <ul class="list-disc pl-5 space-y-1 text-sm md:text-base">
+                            <li>Diagnosi e riparazione elettrodomestici</li>
+                            <li>Riparazioni su schede elettroniche e saldature</li>
+                            <li>Supporto lavori elettrici (installazione, manutenzione)</li>
+                            <li>Supporto tecnico PC e dispositivi mobili (diagnosi, configurazione, troubleshooting)</li>
+                            <li>Lavoro in team e rispetto procedure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEZIONE 2: Istruzione -->
+            <div id="section-education" class="pt-2 print:pt-0">
+                <div class="mb-8 print:mb-4 avoid-break">
+                    <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                        <i class="fas fa-graduation-cap mr-3"></i> Istruzione e Formazione
+                    </h2>
+                    
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row print:flex-row justify-between mb-1 items-baseline">
+                            <h3 class="text-xl font-semibold">IFTS - IT System Management</h3>
+                            <!-- Data -->
+                            <div class="text-blue-700 font-medium print:whitespace-nowrap print:ml-4 date-container">
+                                <span class="print:hidden">07/10/2025 – in corso</span>
+                                <span class="hidden print:block">2025 – in corso</span>
+                            </div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Fondazione Edulife / ENAIP Veneto – Verona</div>
+                        <div class="text-gray-600 text-sm mt-1">
+                            <strong>Competenze acquisite:</strong> Programmazione (Python), Sistemi operativi (Linux), Sicurezza informatica, Database, Excel.
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row print:flex-row justify-between mb-1 items-baseline">
+                            <h3 class="text-xl font-semibold">Tecnico informatico (EQF 4)</h3>
+                            <!-- Data -->
+                            <div class="text-blue-700 font-medium print:whitespace-nowrap print:ml-4 date-container">
+                                <span class="print:hidden">10/09/2021 – 24/06/2025</span>
+                                <span class="hidden print:block">2021 – 2025</span>
+                            </div>
+                        </div>
+                        <div class="text-gray-600 mb-2">Enaip – Verona</div>
+                        <div class="text-gray-600 text-sm mt-1">
+                             <strong>Competenze acquisite:</strong> Realizzazione siti web, Virtualizzazione (VM), Sistemi operativi (Windows, Linux, macOS), Consulenza nell’acquisto di componenti informatici e assemblaggio PC.
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- SEZIONE 3: Competenze e Interessi (Colonna Destra in stampa) -->
+            <div id="section-skills" class="pt-2 print:pt-0">
+                
+                <!-- Competenze Personali -->
+                <div class="mb-8 print:mb-6 avoid-break">
+                    <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center print:hidden">
+                        <i class="fas fa-cogs mr-3"></i> Competenze Interpersonali
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print:block">
+                        <div class="print:mb-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <i class="fas fa-language mr-2"></i> Lingue
+                            </h3>
+                             <div class="space-y-3">
+                                <p><span class="font-medium">Italiano:</span> Madrelingua</p>
+                                <div>
+                                    <p class="font-medium mb-1">Inglese (B2):</p>
+                                    <ul class="list-inside list-disc text-sm space-y-1">
+                                       <li>Ascolto: B2</li>
+                                       <li>Lettura: B2</li>
+                                       <li>Conversazione: B2</li>
+                                       <li>Scrittura: B2</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <i class="fas fa-laptop-code mr-2"></i> Soft Skills
+                            </h3>
+                            <div class="bg-blue-50 p-4 rounded-lg print:bg-transparent print:p-0">
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li>Empatia e lavoro di squadra</li>
+                                    <li>Problem solving</li>
+                                    <li>Adattabilità</li>
+                                    <li>Autonomia operativa</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interessi -->
+                <div class="avoid-break">
+                    <h2 class="text-2xl font-bold mb-4 pb-2 border-b-2 border-blue-700 text-blue-700 flex items-center">
+                        <i class="fas fa-heart mr-3"></i> Hobby
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 gap-6">
+                        <div>
+                            <div class="flex flex-wrap gap-4 print:flex-col print:gap-2">
+                                <div class="bg-blue-50 p-4 rounded-lg text-center flex-1 min-w-[150px] print:text-left print:bg-transparent print:p-0 print:flex print:items-center">
+                                    <i class="fas fa-gamepad text-3xl text-blue-700 mb-2 print:text-base print:mb-0 print:mr-2"></i>
+                                    <span class="font-semibold">Gaming</span>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg text-center flex-1 min-w-[150px] print:text-left print:bg-transparent print:p-0 print:flex print:items-center">
+                                    <i class="fas fa-microchip text-3xl text-blue-700 mb-2 print:text-base print:mb-0 print:mr-2"></i>
+                                    <span class="font-semibold">Hardware PC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-blue-700 text-white p-4 text-center text-sm print:p-2 footer-print-style">
+            <p>Autorizzo il trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).</p>
+        </div>
+    </div>
+
+    <!-- Script per funzionalità di base -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Imposta la data corrente
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('it-IT', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            const dateElement = document.getElementById('current-date');
+            if(dateElement) dateElement.textContent = dateStr;
+
+            // Gestione Dark Mode automatica
+            const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)');
+            function applyDarkMode(mediaQuery) {
+                if (mediaQuery.matches) {
+                    document.body.classList.add('dark');
+                } else {
+                    document.body.classList.remove('dark');
+                }
+            }
+            applyDarkMode(prefersDarkMode);
+            prefersDarkMode.addEventListener('change', applyDarkMode);
+        });
+    </script>
+</body>
+</html>
